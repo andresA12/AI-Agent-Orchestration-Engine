@@ -1,6 +1,7 @@
 #include <vector>
 #include <iostream>
 #include <string>
+#include <unordered_map>
 
 enum class ParamType {String, Number, List}; // Allowed types
 
@@ -16,14 +17,38 @@ struct Tool {           // describes one tool
     std::vector<ParamSpec> params;  // a list of arguments
 };
 
+class ToolRegistry {
+public:
+    void registerTool(const Tool& tool) {
+        tools[tool.name] = tool; 
+    }
+
+    const Tool* findTool(const std::string& name) const {
+        auto it = tools.find(name);              // look up the name
+        if (it == tools.end()) return nullptr;   // not found
+        return &it->second;                      // found: point to the tool
+    }
+
+private:
+    std::unordered_map<std::string, Tool> tools;  // name -> tool
+};
+
 int main() {
     Tool studyPlan;
     studyPlan.name = "create_study_plan";
     studyPlan.description = "Creates a study plan from assignments and free hours";
     studyPlan.params.push_back({"assignments", ParamType::List, true});
-    // YOUR TURN: add available_hours here
     studyPlan.params.push_back({"available_hours", ParamType::Number, true});
 
     std::cout << studyPlan.name << " expects "
               << studyPlan.params.size() << " arguments\n";
+
+    
+    ToolRegistry registry;
+    registry.registerTool(studyPlan);
+
+    for (std::string name : {"create_study_plan", "make_coffee"}) {
+        if (registry.findTool(name)) std::cout << name << ": found\n";
+        else                         std::cout << name << ": not found\n";
+    }
 }
