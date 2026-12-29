@@ -19,8 +19,10 @@ struct Tool {           // describes one tool
 
 class ToolRegistry {
 public:
-    void registerTool(const Tool& tool) {
-        tools[tool.name] = tool; 
+    bool registerTool(const Tool& tool) {
+        if (findTool(tool.name)) return false;    // name already taken
+        tools[tool.name] = tool;
+        return true;
     }
 
     const Tool* findTool(const std::string& name) const {
@@ -32,6 +34,8 @@ public:
 private:
     std::unordered_map<std::string, Tool> tools;  // name -> tool
 };
+
+
 
 int main() {
     Tool studyPlan;
