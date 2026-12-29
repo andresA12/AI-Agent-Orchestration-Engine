@@ -51,4 +51,11 @@ int main() {
         if (registry.findTool(name)) std::cout << name << ": found\n";
         else                         std::cout << name << ": not found\n";
     }
+
+    Tool copycat;
+    copycat.name = "create_study_plan";      // same name on purpose
+    copycat.description = "I am a different tool!";
+    registry.registerTool(copycat);
+
+    std::cout << registry.findTool("create_study_plan")->description << "\n";
 }
